@@ -10,7 +10,7 @@ export function SiteFooter() {
       <footer className="site-footer">
         <div className="page-width site-footer__inner">
           <div>
-            <Link className="brand brand--footer" href="/"><span className="brand__mark-wrap"><Image width={56} height={56} src="/assets/impulso.png" alt="" /></span><span className="brand__wordmark">Impulso<span>Marketing Studio</span></span></Link>
+            <Link className="brand brand--footer" href="/"><span className="brand__mark-wrap"><Image width={56} height={56} src="/assets/impulso-circular.svg" alt="" /></span><span className="brand__wordmark">Impulso<span>Marketing Studio</span></span></Link>
             <p>Publicidad, contenido y datos para marcas que quieren crecer.</p>
           </div>
           <div className="footer__nav"><Link href="/#servicios">Servicios</Link><Link href="/#planes">Planes</Link><Link href="/#proceso">Proceso</Link><Link href="/#nosotros">Nosotros</Link><Link href="/#preguntas">Preguntas frecuentes</Link><Link href="/#contacto">Contacto</Link></div>

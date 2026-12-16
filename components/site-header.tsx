@@ -23,7 +23,7 @@ export function SiteHeader() {
     <header className="site-header">
       <div className="site-header__inner">
         <Link className="brand" href="/" aria-label="Impulso Marketing Studio, inicio" onClick={() => setMenuOpen(false)}>
-          <span className="brand__mark-wrap"><Image width={56} height={56} src="/assets/impulso.png" alt="" /></span>
+          <span className="brand__mark-wrap"><Image width={56} height={56} src="/assets/impulso-circular.svg" alt="" /></span>
           <span className="brand__wordmark">Impulso<span>Marketing Studio</span></span>
         </Link>
 
