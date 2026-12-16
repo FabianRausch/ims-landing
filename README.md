@@ -37,7 +37,7 @@ No guardes documentación privada ni material pendiente de autorización en `pub
 
 ## SEO y enlaces compartidos
 
-El dominio de producción está en `lib/seo.ts`. La imagen social de 1200 × 630 px es `public/assets/impulso-social.jpg`. Al agregar un servicio a `lib/services.ts`, se incluye en el catálogo de la agencia y en el sitemap. Cada ruta debe definir su título, descripción y URL con `pageMetadata`. Las vistas previas de Vercel bloquean el rastreo mediante robots.txt.
+El dominio de producción está en `lib/seo.ts`. La imagen social de 1200 × 630 px es `public/assets/impulso-cohete.jpg`. El cohete y la órbita quedan dentro del cuadrado central de 630 × 630 px para que se vean completos en miniaturas. Al agregar un servicio a `lib/services.ts`, se incluye en el catálogo de la agencia y en el sitemap. Cada ruta debe definir su título, descripción y URL con `pageMetadata`. Las vistas previas de Vercel bloquean el rastreo mediante robots.txt.
 
 ## Contacto y medición
 
