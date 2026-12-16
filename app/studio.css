@@ -3,8 +3,8 @@
 .hero h1 em { font-size: 1.15em; margin-top: 0; line-height: .95; }
 .hero .hero__lead { margin-top: 32px; max-width: 505px; text-wrap: pretty; }
 .hero .hero__actions { flex-wrap: wrap; }
-.hero .button--bright { background: #ff9ac6; color: #23091a; }
-.hero .button--bright:hover { background: #ffc2de; }
+:is(.hero, .recommendation) .button--bright { background: #ff9ac6; color: #23091a; }
+:is(.hero, .recommendation) .button--bright:hover { background: #ffc2de; }
 .motion-controls { position: absolute; bottom: -4%; right: 12%; }
 .motion-controls button {
   display: grid; place-items: center; width: 44px; height: 44px;
@@ -40,8 +40,9 @@
 .recommendation img { display: block; width: min(78%, 290px); height: auto; margin: -15px auto 10px; }
 .recommendation .eyebrow { margin-bottom: 13px; }
 .recommendation h3 { font-size: clamp(31px,3.15vw,48px); line-height: 1.04; }
-.recommendation p:not(.eyebrow) { max-width: 420px; color: #f3dfea; line-height: 1.6; min-height: 4.8em; }
-.recommendation a { margin-top: 6px; color: var(--petal); gap: 10px; }
+.recommendation p:not(.eyebrow) { max-width: 420px; margin-top: 10px; color: #f3dfea; line-height: 1.6; min-height: 3.2em; }
+.recommendation .button { margin-top: 22px; }
+.recommendation .button:focus-visible { outline-color: white; }
 .service-card { transition: background .28s, transform .28s, box-shadow .28s; }
 .service-card:is(:hover, :focus-visible) { box-shadow: 0 15px 40px #820b3910; background: #fffafd; }
 .service-card__top svg { width: 29px; height: 29px; }
@@ -118,6 +119,7 @@
   .recommendation img { width: 140px; margin: -10px auto 6px; }
   .recommendation { border-bottom-right-radius: 60px; }
   .recommendation p:not(.eyebrow) { min-height: 0; }
+  .recommendation .button { width: 100%; padding: 16px; gap: 12px; }
   .plan-switch { width: 100%; }
   .plan-switch button { flex: 1; font-size: 14px; padding-inline: 6px; }
   .plan-picker .plans__group-head { margin-bottom: 25px; }

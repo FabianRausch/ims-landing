@@ -38,7 +38,10 @@ export function GoalFinder() {
           <p className="eyebrow eyebrow--light"><span /> Te recomendamos</p>
           <h3>{selected.title}</h3>
           <p>{selected.approach}</p>
-          <Link className="text-link" href={selected.href}>Ver cómo funciona <ArrowUpRight size={17} /></Link>
+          <Link className="button button--bright" href={selected.href}
+            aria-label={`Ver cómo funciona ${selected.title}`}>
+            Ver cómo funciona <ArrowUpRight size={18} aria-hidden="true" />
+          </Link>
         </div>
       </div>
     </section>
