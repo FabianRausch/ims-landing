@@ -9,9 +9,9 @@ export const metadata: Metadata = {
   title: "Impulso Marketing Studio | Publicidad que impulsa tu negocio",
   description: "Publicidad online, contenido y datos para marcas que quieren crecer.",
   icons: {
-    icon: "/icon.png",
-    shortcut: "/icon.png",
-    apple: "/icon.png",
+    icon: "/assets/impulso.png",
+    shortcut: "/assets/impulso.png",
+    apple: "/assets/impulso.png",
   },
 };
 

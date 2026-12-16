@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { whatsappMessage } from "@/lib/whatsapp";
@@ -12,7 +13,7 @@ const navLinks = [
   { href: "/#contacto", label: "Contacto" },
 ];
 
-const ctaHref = whatsappMessage("Hola! Me gustaría recibir asesoría gratuita sobre los servicios de Impulso Marketing Lab.");
+const ctaHref = whatsappMessage("Hola! Me gustaría recibir asesoría gratuita sobre los servicios de Impulso Marketing Studio.");
 
 export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -20,8 +21,8 @@ export function SiteHeader() {
   return (
     <header className="site-header">
       <div className="site-header__inner">
-        <Link className="brand" href="/" aria-label="Impulso Marketing Lab, inicio">
-          <span className="brand__mark-wrap"><img src="/assets/logo.png" alt="" /></span>
+        <Link className="brand" href="/" aria-label="Impulso Marketing Studio, inicio" onClick={() => setMenuOpen(false)}>
+          <span className="brand__mark-wrap"><Image width={56} height={56} src="/assets/impulso.png" alt="" /></span>
           <span className="brand__wordmark">Impulso<span>Marketing Studio</span></span>
         </Link>
 

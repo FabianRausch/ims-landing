@@ -1,3 +1,4 @@
+import { MotionStage } from "@/components/motion-stage";
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { ArrowUpRight, Check, ChevronDown, ChevronRight } from "lucide-react";
@@ -38,6 +39,7 @@ type ServicePageProps = {
 export function ServicePage({ href, lead, blocks, plans, faqs, secondaryLink, cta }: ServicePageProps) {
   const service = services.find((item) => item.href === href)!;
   const Icon = service.icon;
+  const [firstWord, ...remainingWords] = service.title.split(" ");
   const otherServices = services.filter((item) => item.href !== href);
   const contactHref = whatsappMessage(`Hola! Me interesa el servicio de ${service.title}. ¿Me pueden asesorar?`);
   const secondary = secondaryLink.href.startsWith("#") ? (
@@ -49,31 +51,31 @@ export function ServicePage({ href, lead, blocks, plans, faqs, secondaryLink, ct
   return (
     <main className={`service-page service-page--${service.accent}`}>
       <section className="service-hero">
-        <div className="hero__orb hero__orb--one" />
         <div className="service-hero__content page-width">
           <div className="reveal-up">
             <nav className="breadcrumb" aria-label="Ruta de navegación">
               <Link href="/">Inicio</Link><span>/</span><Link href="/#servicios">Servicios</Link><span>/</span><span aria-current="page">{service.title}</span>
             </nav>
             <p className="eyebrow service-hero__eyebrow"><span /> {service.number} · {service.kicker}</p>
-            <h1>{service.title}<em>.</em></h1>
+            <h1>{firstWord} <em>{remainingWords.join(" ")}.</em></h1>
             {lead.map((paragraph) => <p className="hero__lead" key={paragraph}>{paragraph}</p>)}
             <div className="hero__actions">
               <a className="button button--bright" href={contactHref} target="_blank" rel="noreferrer" data-event="whatsapp_click" data-cta-location="service_hero" data-service-name={service.title}>Quiero asesoría <ArrowUpRight size={18} /></a>
               {secondary}
             </div>
           </div>
-          <div className="service-hero__badge reveal-up reveal-up--delay" aria-hidden="true">
-            <span className="service-hero__icon"><Icon size={34} strokeWidth={1.7} /></span>
-            <strong>{service.number}</strong>
-            <p>{service.description}</p>
-          </div>
+          <MotionStage initialScene={href === "/community-manager" || href === "/data-tracking" ? "wave" : "orbit"} />
         </div>
       </section>
 
       <section className="service-details section-pad">
         <div className="page-width">
           <div className="section-head"><div><p className="eyebrow"><span /> En detalle</p><h2>Lo que tenés que<br /><em>saber.</em></h2></div><p className="section-head__aside">Todo lo que necesitás entender antes de dar el primer paso con {service.title}.</p></div>
+          <div className="service-hero__badge">
+            <span className="service-hero__icon" aria-hidden="true"><Icon size={34} strokeWidth={1.7} /></span>
+            <strong>{service.number}</strong>
+            <p>{service.description}</p>
+          </div>
           <div className="service-blocks">
             {blocks.map((block, index) => (
               <article className="service-block" key={block.title}>
