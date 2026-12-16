@@ -1,16 +1,18 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
+import { TrackingExample } from "@/components/tracking-example";
 import { ServicePage } from "@/components/service-page";
 
-export const metadata: Metadata = {
-  title: "Google Analytics 4 & Data Tracking | Impulso Marketing Studio",
-  description: "Medí visitas, conversiones y comportamiento en tu web o ecommerce con GA4, Tag Manager y Looker Studio. Dashboards y optimización de campañas con datos reales.",
-};
+export const metadata = pageMetadata(
+  "/data-tracking",
+  "Google Analytics 4 & Data Tracking | Impulso Marketing Studio",
+  "Medí visitas, conversiones y comportamiento en tu web o ecommerce con GA4, Tag Manager y Looker Studio. Dashboards y optimización de campañas con datos reales.",
+);
 
 export default function DataTrackingPage() {
   return (
     <ServicePage
       href="/data-tracking"
-      lead={["Google Analytics 4 permite medir el comportamiento de los usuarios dentro de tu sitio web o ecommerce. Podés conocer visitas, conversiones, ventas, tiempo de permanencia y mucho más en tiempo real."]}
+      lead={["Configuramos Google Analytics 4 y Tag Manager para seguir el recorrido desde la primera visita hasta una consulta o una venta. Reunimos tus métricas en un tablero para comparar campañas."]}
       blocks={[
         {
           title: "¿Qué puedo medir en mi ecommerce?",
@@ -45,10 +47,11 @@ export default function DataTrackingPage() {
           intro: "Looker Studio transforma todos los datos en dashboards visuales y fáciles de entender, para que puedas ver métricas importantes de tu negocio en un solo lugar.",
         },
       ]}
+      example={<TrackingExample />}
       faqs={[
         {
           question: "¿Puedo ver mis métricas en tiempo real?",
-          answer: "Sí. Es posible visualizar usuarios activos, tráfico, conversiones y rendimiento de campañas prácticamente en tiempo real desde dashboards personalizados.",
+          answer: "Podés consultar la actividad reciente en Google Analytics 4. Los reportes y tableros pueden tardar en actualizarse según la fuente de datos.",
         },
         {
           question: "¿Cómo ayuda esto a mis campañas?",
@@ -59,7 +62,7 @@ export default function DataTrackingPage() {
           answer: "No necesariamente. También se puede implementar en páginas web corporativas, landing pages, formularios de contacto y sitios de servicios.",
         },
       ]}
-      secondaryLink={{ href: "/#contacto", label: "Consultar por medición y analítica" }}
+      secondaryLink={{ href: "/?servicio=data-tracking#contacto", label: "Consultar por medición y analítica" }}
       cta={{
         title: <>No adivinamos.<br /><em>Medimos.</em></>,
         text: "Configuramos la medición de tu web o ecommerce para que cada decisión se apoye en datos reales.",

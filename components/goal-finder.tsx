@@ -3,11 +3,21 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, ChevronRight } from "lucide-react";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { services } from "@/lib/services";
 
 export function GoalFinder() {
   const [selected, setSelected] = useState(services[0]);
+  const result = useRef<HTMLDivElement>(null);
+
+  function choose(service: typeof services[number]) {
+    setSelected(service);
+    if (window.matchMedia("(max-width: 720px)").matches) {
+      // Esperar a que el contenido actualizado tenga su altura definitiva.
+      requestAnimationFrame(() => result.current?.scrollIntoView({ block: "nearest" }));
+    }
+  }
+
   return (
     <section className="goals page-width section-pad" id="intro">
       <div>
@@ -16,13 +26,13 @@ export function GoalFinder() {
         <div className="goal-list" role="group" aria-label="Elegí tu objetivo">
           {services.map(service => (
             <button key={service.href} type="button" aria-pressed={selected.href === service.href}
-              aria-controls="recomendacion" onClick={() => setSelected(service)}>
+              aria-controls="recomendacion" onClick={() => choose(service)}>
               <span>{service.goal}</span><ChevronRight size={19} />
             </button>
           ))}
         </div>
       </div>
-      <div className="recommendation" id="recomendacion" aria-live="polite" aria-atomic="true">
+      <div ref={result} className="recommendation" id="recomendacion" aria-live="polite" aria-atomic="true">
         <div key={selected.href} className="reveal-up">
           <Image src={`/assets${selected.href}.webp`} alt="" unoptimized width={320} height={320} />
           <p className="eyebrow eyebrow--light"><span /> Te recomendamos</p>

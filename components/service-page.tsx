@@ -30,13 +30,14 @@ type ServicePageProps = {
   href: string;
   lead: string[];
   blocks: ServiceBlock[];
+  example?: ReactNode;
   plans?: ServicePlans;
   faqs?: ServiceFaq[];
   secondaryLink: { href: string; label: string };
   cta: { title: ReactNode; text: string };
 };
 
-export function ServicePage({ href, lead, blocks, plans, faqs, secondaryLink, cta }: ServicePageProps) {
+export function ServicePage({ href, lead, blocks, example, plans, faqs, secondaryLink, cta }: ServicePageProps) {
   const service = services.find((item) => item.href === href)!;
   const Icon = service.icon;
   const [firstWord, ...remainingWords] = service.title.split(" ");
@@ -87,6 +88,7 @@ export function ServicePage({ href, lead, blocks, plans, faqs, secondaryLink, ct
               </article>
             ))}
           </div>
+          {example}
         </div>
       </section>
 

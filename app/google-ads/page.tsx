@@ -1,16 +1,17 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { ServicePage } from "@/components/service-page";
 
-export const metadata: Metadata = {
-  title: "Google Ads | Impulso Marketing Studio",
-  description: "Campañas en Google para conectar con personas en el momento exacto en que buscan lo que ofrecés: búsqueda, Display, YouTube, Gmail y Maps.",
-};
+export const metadata = pageMetadata(
+  "/google-ads",
+  "Google Ads | Impulso Marketing Studio",
+  "Campañas en Google para conectar con personas en el momento exacto en que buscan lo que ofrecés: búsqueda, Display, YouTube, Gmail y Maps.",
+);
 
 export default function GoogleAdsPage() {
   return (
     <ServicePage
       href="/google-ads"
-      lead={["Es la plataforma de publicidad de Google que permite mostrar anuncios en los resultados de búsqueda, en sitios web asociados (Red de Display), en YouTube, Gmail y Maps. Te conecta con personas en el momento exacto en que buscan lo que ofrecés."]}
+      lead={["Elegimos las búsquedas que importan para tu negocio y creamos anuncios para que te encuentren en Google. Según tu objetivo, también podemos trabajar con Display, YouTube, Gmail y Maps."]}
       blocks={[
         {
           title: "¿Cómo se puede segmentar mi campaña?",
@@ -34,6 +35,10 @@ export default function GoogleAdsPage() {
       ]}
       faqs={[
         {
+          question: "¿Qué plan me conviene si solo quiero Google Ads?",
+          answer: "Pedinos una propuesta solo para Google con el botón de asesoría. El plan Base es para Meta. Si querés combinar canales, Pro permite sumar Google y Growth ya incluye ambas plataformas.",
+        },
+        {
           question: "¿Google me cobra cada vez que alguien ve mi anuncio?",
           answer: "Depende del tipo de campaña. Lo más común es el Pago por Clic (CPC), donde solo pagás si alguien entra a tu web. También existe el pago por cada mil impresiones (CPM), ideal para branding, o el pago por visualizaciones (CPV) en YouTube.",
         },
@@ -43,11 +48,11 @@ export default function GoogleAdsPage() {
         },
         {
           question: "¿Puedo limitar mi inversión mensual?",
-          answer: "Sí. En Google Ads definís un presupuesto diario promedio. Aunque algún día puntual Google puede gastar un poco más si detecta mucho tráfico, al final del mes nunca excederá el límite de (presupuesto diario × 30.4 días).",
+          answer: "Sí. El presupuesto diario es un promedio, así que algunos días podés gastar más y otros menos. En la mayoría de las campañas, si mantenés el mismo presupuesto durante todo el mes, el límite mensual de facturación es ese promedio multiplicado por 30,4.",
         },
         {
           question: "¿Qué pasa si mi presupuesto es bajo?",
-          answer: "Si el presupuesto es muy ajustado, tu anuncio dejará de aparecer cuando se agote el dinero del día. En mercados muy competitivos (donde el clic es caro), podrías recibir pocas visitas, pero si elegís palabras clave muy específicas (\"de nicho\"), podés tener un retorno excelente.",
+          answer: "Un presupuesto acotado puede limitar la cantidad de clics. Podemos concentrarlo en búsquedas específicas, dentro de tu zona de atención, y revisar cuánto cuesta cada consulta.",
         },
         {
           question: "¿Cómo se realizan los pagos en Google Ads?",

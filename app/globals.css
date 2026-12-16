@@ -215,7 +215,7 @@ h1 em, h2 em { color: var(--coral); font-style: normal; }
 .footer__nav a, .footer__contact a { color: rgba(255,255,255,.68); font-size: 13px; }
 .footer__nav a:hover, .footer__contact a:hover { color: var(--coral); }
 .footer__contact a { display: flex; align-items: center; gap: 8px; }
-.footer__bottom { grid-column: 1 / -1; display: flex; justify-content: space-between; gap: 20px; margin-top: 30px; padding-top: 18px; border-top: 1px solid rgba(255,255,255,.14); color: rgba(255,255,255,.4); font-size: 10px; }
+.footer__bottom { grid-column: 1 / -1; display: flex; justify-content: space-between; gap: 20px; margin-top: 30px; padding-top: 18px; border-top: 1px solid rgba(255,255,255,.14); color: rgba(255,255,255,.7); font-size: 12px; }
 .footer__bottom a { display: inline-flex; align-items: center; gap: 5px; color: rgba(255,255,255,.65); }
 .whatsapp-float { position: fixed; z-index: 30; right: 22px; bottom: 22px; display: grid; place-items: center; width: 53px; height: 53px; color: white; border: 3px solid rgba(255,255,255,.75); border-radius: 50%; background: #cb1463; box-shadow: 0 10px 25px rgba(0,0,0,.2); transition: transform 160ms var(--ease-out); }
 .whatsapp-float:hover { transform: translateY(-4px) scale(1.04); }

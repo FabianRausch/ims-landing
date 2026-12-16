@@ -37,14 +37,14 @@ export const communityPlans: Plan[] = [
     name: "Plan Básico",
     eyebrow: "Para empezar en redes",
     description: "Ideal si necesitás ordenar tu comunicación y empezar a moverte en redes.",
-    features: ["Manual de estilo", "Objetivos y estrategias", "Planner mensual", "4 posts (reels, imágenes estáticas y carruseles)", "10 días de historias", "Análisis de estadísticas"],
+    features: ["Manual de estilo", "Objetivos y estrategias", "Planner mensual", "4 publicaciones al mes (reels, imágenes estáticas y carruseles)", "10 días de historias al mes", "Análisis de estadísticas"],
     result: "Mayor presencia, constancia y primeras interacciones con tu audiencia.",
   },
   {
     name: "Plan Medio",
     eyebrow: "Para dar el próximo paso",
     description: "Ideal para marcas que buscan mayor visibilidad y conexión con su público.",
-    features: ["Manual de estilo", "Objetivos y estrategias", "Planner mensual", "6 posts (reels, imágenes estáticas y carruseles)", "14 días de historias", "Análisis de estadísticas"],
+    features: ["Manual de estilo", "Objetivos y estrategias", "Planner mensual", "6 publicaciones al mes (reels, imágenes estáticas y carruseles)", "14 días de historias al mes", "Análisis de estadísticas"],
     result: "Mayor alcance, interacción y crecimiento sostenido de la cuenta.",
     featured: true,
   },
@@ -52,11 +52,11 @@ export const communityPlans: Plan[] = [
     name: "Plan Premium",
     eyebrow: "Para destacar",
     description: "Pensado para negocios que buscan contenido constante y de alto impacto.",
-    features: ["Manual de estilo", "Objetivos y estrategias", "Planner mensual", "8 posts (reels, imágenes estáticas y carruseles)", "18 días de historias", "Análisis de estadísticas"],
+    features: ["Manual de estilo", "Objetivos y estrategias", "Planner mensual", "8 publicaciones al mes (reels, imágenes estáticas y carruseles)", "18 días de historias al mes", "Análisis de estadísticas"],
     result: "Posicionamiento de marca, crecimiento acelerado y mayor engagement.",
   },
 ];
 
 export const adsPlansNote = "La inversión publicitaria no está incluida en los planes. El presupuesto de anuncios se abona directamente a Meta o Google.";
 
-export const volumeFeature = /^\d+ (?:posts(?: \(.*\))?|días de historias)$/;
+export const volumeFeature = /^\d+ (?:publicaciones|días de historias) al mes/;

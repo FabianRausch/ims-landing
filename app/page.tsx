@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import { ClientStrip, Portfolio, TeamPhotos } from "@/components/portfolio";
 import { GoalFinder } from "@/components/goal-finder";
@@ -17,6 +18,12 @@ import { WhatsappIcon } from "@/components/whatsapp-icon";
 import { adsPlans, adsPlansNote, communityPlans } from "@/lib/plans";
 import { services } from "@/lib/services";
 import { whatsappMessage } from "@/lib/whatsapp";
+
+export const metadata = pageMetadata(
+  "/",
+  "Impulso Marketing Studio | Publicidad, redes y diseño web en Córdoba",
+  "Llevamos tu marca a otra órbita. Campañas en Meta y Google, gestión de redes, sitios web y medición para tu negocio.",
+);
 
 const process = [
   ["01", "Entendemos", "Conocemos tu negocio, tu audiencia y el resultado que querés alcanzar."],
@@ -41,7 +48,7 @@ export default function Home() {
             </div>
             <MotionStage />
           </div>
-          <a className="hero__scroll" href="#intro" aria-label="Bajar a la siguiente sección"><span>Explorar</span><i /></a>
+          <a className="hero__scroll" href="#intro" aria-label="Explorar objetivos de marketing"><span>Explorar</span><i /></a>
         </section>
 
         <ClientStrip />
@@ -79,7 +86,7 @@ export default function Home() {
                 <div className="plans__group">
                   <div className="plans__group-head">
                     <h3>Planes de Ads</h3>
-                    <p>Elegí el plan que mejor encaje con el momento de tu negocio.</p>
+                    <p>Base incluye Meta. Pro permite sumar Google y Growth combina las dos plataformas. <a className="plans__google" href={whatsappMessage("¡Hola! Quiero anunciarme solo en Google Ads. ¿Podemos evaluar un presupuesto?")} target="_blank" rel="noreferrer" data-event="whatsapp_click" data-service-name="Google Ads" data-cta-location="google_only">Consultar solo por Google Ads</a></p>
                   </div>
                   <div className="plans__grid">
                     {adsPlans.map((plan) => <PlanCard plan={plan} key={plan.name} />)}
@@ -91,7 +98,7 @@ export default function Home() {
                 <div className="plans__group">
                   <div className="plans__group-head">
                     <h3>Planes de contenido</h3>
-                    <p>Elegí el volumen de contenido que mejor se adapta a tu marca.</p>
+                    <p>Compará cuántas publicaciones y días de historias incluye cada plan por mes.</p>
                   </div>
                   <div className="plans__grid">
                     {communityPlans.map((plan) => <PlanCard plan={plan} key={plan.name} emphasizeVolume />)}

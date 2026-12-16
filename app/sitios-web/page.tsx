@@ -1,10 +1,11 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { ServicePage } from "@/components/service-page";
 
-export const metadata: Metadata = {
-  title: "Sitios Web | Impulso Marketing Studio",
-  description: "Diseñamos landing pages y sitios web de varias páginas para que tu marca se vea profesional, cargue rápido y convierta visitas en consultas.",
-};
+export const metadata = pageMetadata(
+  "/sitios-web",
+  "Sitios Web | Impulso Marketing Studio",
+  "Diseñamos landing pages y sitios web de varias páginas para que tu marca se vea profesional, cargue rápido y convierta visitas en consultas.",
+);
 
 export default function SitiosWebPage() {
   return (
@@ -34,8 +35,12 @@ export default function SitiosWebPage() {
           ],
         },
         {
-          title: "Pensado para vender, no solo para verse bien",
-          text: <>En <b>Impulso Marketing Studio</b> armamos webs que conversan con tus campañas: listas para recibir tráfico de Meta Ads, Google Ads y redes, y para transformar esas visitas en consultas reales.</>,
+          title: "Una landing para sumar reservas",
+          intro: "Por ejemplo, para un estudio de pilates que quiere llenar un turno nuevo, el anuncio lleva a una página con horarios, ubicación y un botón para reservar por WhatsApp.",
+        },
+        {
+          title: "Un sitio para mostrar proyectos",
+          intro: "Para un estudio de arquitectura, una web con páginas de servicios, galería de obras y un formulario donde el cliente pueda contar qué quiere construir y en qué zona.",
         },
       ]}
       faqs={[
@@ -56,7 +61,7 @@ export default function SitiosWebPage() {
           answer: "Te asesoramos en dominio, hosting y publicación. Según el proyecto, se puede incluir la configuración o trabajar sobre lo que ya tengas. Lo charlamos en la consulta para que quede listo para salir online.",
         },
       ]}
-      secondaryLink={{ href: "/#contacto", label: "Consultar por sitios y landings" }}
+      secondaryLink={{ href: "/?servicio=sitios-web#contacto", label: "Consultar por sitios y landings" }}
       cta={{
         title: <>Una web lista<br /><em>para convertir.</em></>,
         text: "Contanos qué necesitás: una landing para una campaña o un sitio completo para tu marca. Lo armamos con foco en claridad y resultados.",

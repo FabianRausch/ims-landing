@@ -35,6 +35,10 @@ No guardes documentación privada ni material pendiente de autorización en `pub
 
 `components/motion-stage.tsx` combina un video con el fondo de `lib/scene.ts`. Cada servicio usa el nombre de su ruta para elegir sus archivos en `public/assets`. Por ejemplo, `meta-ads.mp4`, `meta-ads-sm.mp4` y `meta-ads.webp`. La portada usa `impulso`. La pausa se conserva durante la sesión. La preferencia de movimiento reducido activa la imagen estática hasta que el visitante elija reproducir.
 
+## SEO y enlaces compartidos
+
+El dominio de producción está en `lib/seo.ts`. La imagen social de 1200 × 630 px es `public/assets/impulso-social.jpg`. Al agregar un servicio a `lib/services.ts`, se incluye en el catálogo de la agencia y en el sitemap. Cada ruta debe definir su título, descripción y URL con `pageMetadata`. Las vistas previas de Vercel bloquean el rastreo mediante robots.txt.
+
 ## Contacto y medición
 
-El formulario abre WhatsApp con un mensaje para revisar y enviar. El número se configura en `lib/whatsapp.ts`. La variable opcional `NEXT_PUBLIC_GTM_ID` permite cargar Google Tag Manager. Los eventos de contacto indican una acción en el sitio. Para comprobar mensajes recibidos o ventas, contrastá los eventos con las conversaciones o el registro comercial.
+El formulario pide nombre y consulta. Teléfono y email son opcionales. Los enlaces como `/?servicio=sitios-web#contacto` agregan el servicio al mensaje, que se puede revisar en WhatsApp antes de enviar. El número se configura en `lib/whatsapp.ts`. La variable opcional `NEXT_PUBLIC_GTM_ID` permite cargar Google Tag Manager. Los eventos de contacto indican una acción en el sitio. Para comprobar mensajes recibidos o ventas, contrastá los eventos con las conversaciones o el registro comercial.

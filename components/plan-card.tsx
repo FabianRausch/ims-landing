@@ -19,7 +19,7 @@ export function PlanCard({ plan, emphasizeVolume }: { plan: Plan; emphasizeVolum
       <div className="plan-card__result"><small>Objetivo del plan</small><strong>{plan.result}</strong></div>
       <a
         className="button button--outline"
-        href={whatsappMessage(`Hola! Me interesa conocer más sobre el plan ${plan.name}.`)}
+        href={whatsappMessage(`¡Hola! Quiero un presupuesto para ${plan.name} de ${emphasizeVolume ? "gestión de redes" : "publicidad"}. ¿Qué necesitan saber de mi negocio?`)}
         target="_blank"
         rel="noreferrer"
         data-event="whatsapp_click"

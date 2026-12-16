@@ -1,17 +1,18 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { ServicePage } from "@/components/service-page";
 import { adsPlans, adsPlansNote } from "@/lib/plans";
 
-export const metadata: Metadata = {
-  title: "Meta Ads | Impulso Marketing Studio",
-  description: "Campañas de publicidad en Facebook e Instagram para que tu marca aparezca frente a las personas correctas, en el momento justo.",
-};
+export const metadata = pageMetadata(
+  "/meta-ads",
+  "Meta Ads | Impulso Marketing Studio",
+  "Campañas de publicidad en Facebook e Instagram para que tu marca aparezca frente a las personas correctas, en el momento justo.",
+);
 
 export default function MetaAdsPage() {
   return (
     <ServicePage
       href="/meta-ads"
-      lead={["Es la plataforma de publicidad de Facebook e Instagram, que te permite mostrar anuncios en el feed, stories, reels y más, a las personas que realmente pueden estar interesadas en tus productos o servicios."]}
+      lead={["Armamos campañas en Instagram y Facebook para que las personas interesadas en tu propuesta puedan escribirte o comprar. Adaptamos los anuncios al feed, las historias y los reels."]}
       blocks={[
         {
           title: "¿Cómo se puede segmentar mi campaña?",
@@ -34,8 +35,12 @@ export default function MetaAdsPage() {
       ]}
       faqs={[
         {
+          question: "¿Qué recibo el primer mes?",
+          answer: "Con el plan Base definimos el público, redactamos los anuncios y activamos una campaña. Cada semana revisamos su rendimiento. Al cierre del mes recibís un reporte con la inversión, los resultados del objetivo elegido y los ajustes propuestos.",
+        },
+        {
           question: "¿Meta me cobra cada vez que alguien ve mi anuncio?",
-          answer: "No necesariamente. Podés elegir pagar por clic (CPC), por cada mil impresiones (CPM) o por conversiones específicas (ej: completar un formulario, comprar un producto).",
+          answer: "La forma de cobro depende de la configuración de tu campaña. El costo por clic o por consulta indica cuánto te costó conseguir ese resultado en promedio, aunque Meta facture por impresiones.",
         },
         {
           question: "¿Cómo se determina el costo de los anuncios?",
@@ -43,7 +48,7 @@ export default function MetaAdsPage() {
         },
         {
           question: "¿Puedo limitar mi inversión mensual?",
-          answer: "Sí. Podés establecer un presupuesto diario o total para toda la campaña, y Meta nunca se excederá de lo que fijes.",
+          answer: "Sí. Podés fijar un presupuesto total para un período o un promedio diario. Con el promedio, Meta puede gastar más unos días y menos otros. Si tenés un monto definido para todo el mes, revisamos las fechas y el presupuesto total antes de activar los anuncios.",
         },
         {
           question: "¿Qué pasa si mi presupuesto es bajo?",

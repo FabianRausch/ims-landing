@@ -8,7 +8,8 @@ export function PlanPicker({ ads, community }: { ads: ReactNode; community: Reac
   useEffect(() => {
     function followLink() {
       if (location.hash === "#planes-community-manager") setContent(true);
-      else setContent(false);
+      else if (location.hash === "#planes-publicidad") setContent(false);
+      else setContent(previous => previous ?? false);
     }
     followLink();
     window.addEventListener("hashchange", followLink);

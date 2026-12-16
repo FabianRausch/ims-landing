@@ -1,20 +1,18 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { ServicePage } from "@/components/service-page";
 import { communityPlans } from "@/lib/plans";
 
-export const metadata: Metadata = {
-  title: "Community Manager | Impulso Marketing Studio",
-  description: "Le damos voz, personalidad y constancia a tu marca en redes sociales para generar cercanía, confianza y conversación.",
-};
+export const metadata = pageMetadata(
+  "/community-manager",
+  "Community Manager | Impulso Marketing Studio",
+  "Le damos voz, personalidad y constancia a tu marca en redes sociales para generar cercanía, confianza y conversación.",
+);
 
 export default function CommunityManagerPage() {
   return (
     <ServicePage
       href="/community-manager"
-      lead={[
-        "Hoy en día no alcanza con tener redes sociales, hay que estar activo y generar conversación.",
-        "Un community manager es quien le da voz, personalidad y constancia a tu marca en el mundo digital.",
-      ]}
+      lead={["Planificamos tus redes mes a mes. Definimos qué publicar, cuándo hacerlo y cómo hablar con tu comunidad para que cada pieza suene a tu marca."]}
       blocks={[
         {
           title: "¿Por qué lo necesitás?",
@@ -33,7 +31,7 @@ export default function CommunityManagerPage() {
       plans={{
         eyebrow: "Community manager",
         title: <>Planes de contenido para<br /><em>tu marca.</em></>,
-        aside: "Elegí el volumen de contenido que mejor se adapta a tu marca.",
+        aside: "Compará cuántas publicaciones y días de historias incluye cada plan por mes.",
         items: communityPlans,
         emphasizeVolume: true,
       }}

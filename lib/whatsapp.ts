@@ -1,3 +1,5 @@
-const whatsappBase = "https://wa.me/543547656462";
+export const phone = "+54 9 3547 656462";
+const digits = phone.replace(/\D/g, "");
 
-export const whatsappMessage = (message: string) => `${whatsappBase}?text=${encodeURIComponent(message)}`;
+export const whatsappMessage = (message: string) =>
+  `https://wa.me/${digits}?text=${encodeURIComponent(message)}`;

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { agencySchema } from "@/lib/seo";
 import { Analytics } from "@vercel/analytics/next";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
@@ -7,8 +8,6 @@ import "./globals.css";
 import "./studio.css";
 
 export const metadata: Metadata = {
-  title: "Impulso Marketing Studio | Publicidad, redes y diseño web en Córdoba",
-  description: "Llevamos tu marca a otra órbita. Campañas en Meta y Google, gestión de redes, sitios web y medición para tu negocio.",
   icons: {
     icon: "/assets/impulso-circular.svg",
     shortcut: "/assets/impulso-circular.svg",
@@ -19,7 +18,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const gtmId = process.env.NEXT_PUBLIC_GTM_ID;
   return (
-    <html lang="es">
+    <html lang="es-AR">
       <head>
         {gtmId ? (
           <script
@@ -33,7 +32,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           />
         ) : null}
       </head>
-      <body>
+      <body id="top">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(agencySchema).replace(/</g, "\\u003c") }} />
         {gtmId ? (
           <noscript>
             <iframe
