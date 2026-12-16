@@ -1,0 +1,36 @@
+"use client";
+
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowUpRight, ChevronRight } from "lucide-react";
+import { useState } from "react";
+import { services } from "@/lib/services";
+
+export function GoalFinder() {
+  const [selected, setSelected] = useState(services[0]);
+  return (
+    <section className="goals page-width section-pad" id="intro">
+      <div>
+        <p className="eyebrow"><span /> Tu punto de partida</p>
+        <h2>¿Qué necesitás <em>conseguir?</em></h2>
+        <div className="goal-list" role="group" aria-label="Elegí tu objetivo">
+          {services.map(service => (
+            <button key={service.href} type="button" aria-pressed={selected.href === service.href}
+              aria-controls="recomendacion" onClick={() => setSelected(service)}>
+              <span>{service.goal}</span><ChevronRight size={19} />
+            </button>
+          ))}
+        </div>
+      </div>
+      <div className="recommendation" id="recomendacion" aria-live="polite" aria-atomic="true">
+        <div key={selected.href} className="reveal-up">
+          <Image src={`/assets${selected.href}.webp`} alt="" unoptimized width={320} height={320} />
+          <p className="eyebrow eyebrow--light"><span /> Te recomendamos</p>
+          <h3>{selected.title}</h3>
+          <p>{selected.approach}</p>
+          <Link className="text-link" href={selected.href}>Ver cómo funciona <ArrowUpRight size={17} /></Link>
+        </div>
+      </div>
+    </section>
+  );
+}

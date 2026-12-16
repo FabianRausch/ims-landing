@@ -8,6 +8,8 @@ export type Service = {
   kicker: string;
   title: string;
   description: string;
+  goal: string;
+  approach: string;
   href: string;
   accent: ServiceAccent;
 };
@@ -15,6 +17,8 @@ export type Service = {
 export const services: Service[] = [
   {
     number: "01",
+    goal: "Recibir consultas por Instagram o Facebook",
+    approach: "Mostrá tu propuesta a personas con intereses afines y llevá la conversación a WhatsApp.",
     icon: MousePointerClick,
     kicker: "Publicidad que convierte",
     title: "Meta Ads",
@@ -24,6 +28,8 @@ export const services: Service[] = [
   },
   {
     number: "02",
+    goal: "Aparecer cuando buscan lo que vendo",
+    approach: "Elegimos las búsquedas que muestran intención de compra y dirigimos a esas personas a tu sitio.",
     icon: Target,
     kicker: "Demanda activa",
     title: "Google Ads",
@@ -33,6 +39,8 @@ export const services: Service[] = [
   },
   {
     number: "03",
+    goal: "Publicar con constancia en mis redes",
+    approach: "Organizamos tus ideas en un calendario de publicaciones, historias y reels con la voz de tu marca.",
     icon: Users,
     kicker: "Comunidad que crece",
     title: "Community Manager",
@@ -42,6 +50,8 @@ export const services: Service[] = [
   },
   {
     number: "04",
+    goal: "Saber qué campañas traen clientes",
+    approach: "Configuramos la medición de consultas y ventas para comparar canales y decidir dónde invertir.",
     icon: BarChart3,
     kicker: "Datos para decidir",
     title: "Data Tracking",
@@ -51,6 +61,8 @@ export const services: Service[] = [
   },
   {
     number: "05",
+    goal: "Tener una web que genere consultas",
+    approach: "Diseñamos una página que explica tu propuesta y facilita que te pidan un presupuesto.",
     icon: LayoutTemplate,
     kicker: "Presencia que convierte",
     title: "Sitios Web",

@@ -64,7 +64,7 @@ export function ServicePage({ href, lead, blocks, plans, faqs, secondaryLink, ct
               {secondary}
             </div>
           </div>
-          <MotionStage initialScene={href === "/community-manager" || href === "/data-tracking" ? "wave" : "orbit"} />
+          <MotionStage artwork={service.href} scene={href === "/community-manager" || href === "/data-tracking" ? "wave" : "orbit"} />
         </div>
       </section>
 

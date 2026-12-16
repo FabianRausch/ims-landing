@@ -16,7 +16,7 @@ export function PlanCard({ plan, emphasizeVolume }: { plan: Plan; emphasizeVolum
           </li>
         ))}
       </ul>
-      <div className="plan-card__result"><small>Resultado esperado</small><strong>{plan.result}</strong></div>
+      <div className="plan-card__result"><small>Objetivo del plan</small><strong>{plan.result}</strong></div>
       <a
         className="button button--outline"
         href={whatsappMessage(`Hola! Me interesa conocer más sobre el plan ${plan.name}.`)}
@@ -26,7 +26,7 @@ export function PlanCard({ plan, emphasizeVolume }: { plan: Plan; emphasizeVolum
         data-cta-location="plan"
         data-plan-name={plan.name}
       >
-        Consultar plan <ArrowUpRight size={16} />
+        Pedir presupuesto <ArrowUpRight size={16} />
       </a>
     </article>
   );

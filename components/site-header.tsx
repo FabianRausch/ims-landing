@@ -10,6 +10,7 @@ const navLinks = [
   { href: "/#servicios", label: "Servicios" },
   { href: "/#planes", label: "Planes" },
   { href: "/#proceso", label: "Cómo trabajamos" },
+  { href: "/#nosotros", label: "Nosotros" },
   { href: "/#contacto", label: "Contacto" },
 ];
 
@@ -34,12 +35,12 @@ export function SiteHeader() {
           Asesoría gratis <ArrowUpRight size={15} />
         </a>
 
-        <button className="menu-toggle" aria-label={menuOpen ? "Cerrar menú" : "Abrir menú"} aria-expanded={menuOpen} onClick={() => setMenuOpen((open) => !open)}>
+        <button className="menu-toggle" aria-controls="menu-movil" aria-label={menuOpen ? "Cerrar menú" : "Abrir menú"} aria-expanded={menuOpen} onClick={() => setMenuOpen((open) => !open)}>
           {menuOpen ? <X size={21} /> : <Menu size={21} />}
         </button>
       </div>
       {menuOpen && (
-        <div className="mobile-menu">
+        <div className="mobile-menu" id="menu-movil">
           {navLinks.map((link) => <Link key={link.href} href={link.href} onClick={() => setMenuOpen(false)}>{link.label}</Link>)}
           <a className="mobile-menu__cta" href={ctaHref} target="_blank" rel="noreferrer" data-event="whatsapp_click" data-cta-location="header_mobile">Asesoría gratis <ArrowUpRight size={16} /></a>
         </div>

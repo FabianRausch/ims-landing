@@ -4,10 +4,11 @@ import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { TrackingListener } from "@/components/tracking-listener";
 import "./globals.css";
+import "./studio.css";
 
 export const metadata: Metadata = {
-  title: "Impulso Marketing Studio | Publicidad que impulsa tu negocio",
-  description: "Publicidad online, contenido y datos para marcas que quieren crecer.",
+  title: "Impulso Marketing Studio | Publicidad, redes y diseño web en Córdoba",
+  description: "Llevamos tu marca a otra órbita. Campañas en Meta y Google, gestión de redes, sitios web y medición para tu negocio.",
   icons: {
     icon: "/assets/impulso.png",
     shortcut: "/assets/impulso.png",

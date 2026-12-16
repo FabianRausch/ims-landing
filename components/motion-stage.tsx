@@ -1,13 +1,13 @@
 "use client";
 
-import { Orbit, Pause, Play, Waves } from "lucide-react";
+import { Pause, Play } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { drawScene, makeStars } from "@/lib/scene";
 
 type Scene = "orbit" | "wave";
 
-export function MotionStage({ initialScene = "orbit" }: { initialScene?: Scene }) {
-  const [scene, setScene] = useState<Scene>(initialScene);
+export function MotionStage({ scene = "orbit", artwork = "/impulso" }: { scene?: Scene; artwork?: string }) {
+  const source = `/assets${artwork}`;
   const [playing, setPlaying] = useState(false);
   const [available, setAvailable] = useState(false);
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -78,7 +78,7 @@ export function MotionStage({ initialScene = "orbit" }: { initialScene?: Scene }
       window.removeEventListener("pointermove", move);
       document.removeEventListener("visibilitychange", refresh);
     };
-  }, [playing, scene]);
+  }, [playing, scene, source]);
 
   function toggle() {
     try { sessionStorage.setItem("impulso-paused", String(playing)); } catch {}
@@ -89,16 +89,14 @@ export function MotionStage({ initialScene = "orbit" }: { initialScene?: Scene }
     <div className="motion-stage">
       <div className="motion-art" aria-hidden="true">
         <canvas ref={canvas} />
-        <video ref={video} muted playsInline loop preload="none" poster="/assets/impulso.webp" width="900" height="900">
-          <source media="(max-width: 720px)" src="/assets/impulso-sm.mp4" type="video/mp4" />
-          <source src="/assets/impulso.mp4" type="video/mp4" />
+        <video ref={video} muted playsInline loop preload="none" key={source} poster={`${source}.webp`} width="900" height="900">
+          <source media="(max-width: 720px)" src={`${source}-sm.mp4`} type="video/mp4" />
+          <source src={`${source}.mp4`} type="video/mp4" />
         </video>
       </div>
       {available && (
-        <div className="motion-controls" role="group" aria-label="Animación de portada">
-          <button type="button" aria-pressed={scene === "orbit"} onClick={() => setScene("orbit")}><Orbit size={15} /> Órbita</button>
-          <button type="button" aria-pressed={scene === "wave"} onClick={() => setScene("wave")}><Waves size={15} /> Aura</button>
-          <button type="button" onClick={toggle} aria-label={playing ? "Pausar animación" : "Reproducir animación"}>
+        <div className="motion-controls">
+          <button type="button" onClick={toggle} title={playing ? "Pausar animación" : "Reproducir animación"} aria-label={playing ? "Pausar animación" : "Reproducir animación"}>
             {playing ? <Pause size={14} /> : <Play size={14} />}
           </button>
         </div>
