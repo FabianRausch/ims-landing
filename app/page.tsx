@@ -109,7 +109,23 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="process section-pad" id="proceso"><div className="page-width"><div className="process__intro"><p className="eyebrow"><span /> Cómo trabajamos</p><h2>Menos improvisación.<br /><em>Más impulso.</em></h2><p>Un proceso claro para que sepas qué estamos haciendo, por qué lo hacemos y cómo impacta en tu negocio.</p></div><div className="process__steps">{process.map(([number, title, description]) => <div className="process__step" key={number}><span className="process__number">{number}</span><div><h3>{title}</h3><p>{description}</p></div><ChevronRight size={19} /></div>)}</div></div></section>
+        <section className="process section-pad" id="proceso">
+          <div className="page-width">
+            <div className="process__intro">
+              <p className="eyebrow"><span /> Cómo trabajamos</p>
+              <h2>Menos improvisación.<br /><em>Más impulso.</em></h2>
+              <p>Un proceso claro para que sepas qué estamos haciendo, por qué lo hacemos y cómo impacta en tu negocio.</p>
+            </div>
+            <ol className="process__steps">
+              {process.map(([number, title, description]) => (
+                <li className="process__step" key={number}>
+                  <span className="process__number" aria-hidden="true">{number}</span>
+                  <div><h3>{title}</h3><p>{description}</p></div>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
         <section className="intro page-width section-pad" id="nosotros">
           <div className="intro__media">
             <div className="hero__visual">

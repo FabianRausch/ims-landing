@@ -112,6 +112,7 @@
   .hero .hero__content { row-gap: 24px; padding-bottom: 56px; }
   .hero__actions { row-gap: 18px; }
   .motion-controls { bottom: -9px; right: 5%; }
+  @media (max-width: 375px) { .motion-controls { right: 10%; } }
   .goals, .case { grid-template-columns: minmax(0,1fr); gap: 32px; }
   .goal-list { margin-top: 24px; }
   .recommendation img { width: 140px; margin: -10px auto 6px; }
@@ -163,15 +164,15 @@
   .contact-form input, .contact-form textarea { font-size: 16px; }
   .section-pad { padding-block: 60px; }
   .recommendation { scroll-margin-bottom: 76px; }
-  /* Índice compacto debajo del selector de objetivos. */
-  #servicios .section-head__aside, #servicios .service-card__kicker,
-  #servicios .service-card__description, #servicios .service-card__top span { display: none; }
-  #servicios .service-card {
+  /* Índice compacto para la portada y los servicios relacionados. */
+  .services .section-head__aside, .services .service-card__kicker,
+  .services .service-card__description, .services .service-card__top span { display: none; }
+  .services .service-card {
     display: grid; grid-template-columns: 28px 1fr 22px; align-items: center; gap: 14px;
     padding: 21px 0; min-height: 0;
   }
-  #servicios .service-card h3 { max-width: none; font-size: clamp(20px, 5.6vw, 28px); }
-  #servicios .service-card__link { font-size: 0; gap: 0; margin: 0; align-self: center; }
-  #servicios .service-card__link svg { width: 20px; height: 20px; }
-  #servicios .service-card__top svg { width: 25px; height: 25px; }
+  .services .service-card h3 { max-width: none; font-size: clamp(20px, 5.6vw, 28px); }
+  .services .service-card__link { font-size: 0; gap: 0; margin: 0; align-self: center; }
+  .services .service-card__link svg { width: 20px; height: 20px; }
+  .services .service-card__top svg { width: 25px; height: 25px; }
 }

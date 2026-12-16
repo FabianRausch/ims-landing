@@ -27,12 +27,26 @@ export function SiteHeader() {
         toggle.current?.focus();
       }
     }
+    const desktop = window.matchMedia("(min-width: 881px)");
+    function closeMenu() { setMenuOpen(false); }
+    desktop.addEventListener("change", closeMenu);
     document.addEventListener("keydown", handleKey);
-    return () => document.removeEventListener("keydown", handleKey);
+    return () => {
+      desktop.removeEventListener("change", closeMenu);
+      document.removeEventListener("keydown", handleKey);
+    };
   }, [menuOpen]);
 
   return (
-    <header className="site-header">
+    <header
+      className={menuOpen ? "site-header site-header--open" : "site-header"}
+      onClick={event => {
+        if (event.target === event.currentTarget) setMenuOpen(false);
+      }}
+      onBlur={event => {
+        if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setMenuOpen(false);
+      }}
+    >
       <div className="site-header__inner">
         <Link className="brand" href="/" aria-label="Impulso Marketing Studio, inicio" onClick={() => setMenuOpen(false)}>
           <span className="brand__mark-wrap"><Image width={56} height={56} src="/assets/impulso-circular.svg" alt="" /></span>
@@ -50,10 +64,10 @@ export function SiteHeader() {
         </button>
       </div>
       {menuOpen && (
-        <div className="mobile-menu" id="menu-movil">
+        <nav className="mobile-menu" id="menu-movil" aria-label="Navegación móvil">
           {navLinks.map((link) => <Link key={link.href} href={link.href} onClick={() => setMenuOpen(false)}>{link.label}</Link>)}
           <AdviceLink placement="header_mobile" />
-        </div>
+        </nav>
       )}
     </header>
   );
