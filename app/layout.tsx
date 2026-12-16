@@ -10,9 +10,9 @@ export const metadata: Metadata = {
   title: "Impulso Marketing Studio | Publicidad, redes y diseño web en Córdoba",
   description: "Llevamos tu marca a otra órbita. Campañas en Meta y Google, gestión de redes, sitios web y medición para tu negocio.",
   icons: {
-    icon: "/assets/impulso.png",
-    shortcut: "/assets/impulso.png",
-    apple: "/assets/impulso.png",
+    icon: "/assets/impulso-circular.svg",
+    shortcut: "/assets/impulso-circular.svg",
+    apple: "/icon.png",
   },
 };
 
